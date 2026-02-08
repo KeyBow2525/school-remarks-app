@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>出席一覧</title>
+</head>
+<body>
+    <h1>出席一覧</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit">アップロード</button>
+    </form>
+
+    <table border="1">
+        <tr>
+            <th>出席番号</th>
+            <th>所見</th>
+            <th>編集</th>
+        </tr>
+        {% for attendance in attendances %}
+        <tr>
+            <td>{{ attendance.number }}</td>
+            <td>{{ attendance.remarks }}</td>
+            <td><a href="{% url 'attendance:edit' attendance.number %}">編集</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <form action="{% url 'attendance:download' %}" method="GET">
+        <button type="submit">ダウンロード</button>
+    </form>
+</body>
+</html>

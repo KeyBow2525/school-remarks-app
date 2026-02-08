@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>所見編集</title>
+</head>
+<body>
+    <h1>所見編集 - 出席番号 {{ attendance.number }}</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label for="user_input">プロンプト:</label><br>
+        <textarea id="user_input" name="user_input" rows="40" cols="80" placeholder="ここに文章を入力...">{{ attendance.remarks }}</textarea><br><br>
+
+        <button type="submit" name="send_prompt">送信</button><br><br>
+
+        <label for="remarks">LLMの返答:</label><br>
+        <textarea id="remarks" name="remarks" rows="10" cols="80">{{ attendance.remarks }}</textarea><br><br>
+
+        <!-- 編集完了ボタンを配置 -->
+        <button type="submit" name="finish_edit">編集完了</button>
+    </form>
+
+    <script>
+        // ページ読み込み時に初期入力をテキストエリアに設定
+        window.onload = function() {
+            document.getElementById("user_input").value = `{{ initial_input|escapejs }}`;
+        };
+    </script>
+</body>
+</html>
+
+
